@@ -31,11 +31,11 @@ export function generarMatriz(filas, columnas) {
 }
 
 /**
- * Cuenta la cantidad de vecinos vivos alrededor de una celda específica.
+ * Cuenta la cantidad de vecinos vivos alrededor de una célula específica.
  *
  * @param {number[][]} matriz - La matriz del juego.
- * @param {number} fila - La fila de la celda.
- * @param {number} columna - La columna de la celda.
+ * @param {number} fila - La fila de la célula.
+ * @param {number} columna - La columna de la célula.
  * @returns {number} La cantidad de vecinos vivos.
  */
 export function contarVecinosVivos(matriz, fila, columna) {
@@ -60,11 +60,10 @@ export function contarVecinosVivos(matriz, fila, columna) {
     return vecinosVivos;
 }
 
-
 /**
- * Calcula el estado de la próxima generación de una celda.
+ * Calcula el estado de la próxima generación de una célula.
  *
- * @param {number} estadoActual - El estado actual de la celda (0 o 1).
+ * @param {number} estadoActual - El estado actual de la célula (0 o 1).
  * @param {number} vecinosVivos - La cantidad de vecinos vivos.
  * @returns {number} El estado de la próxima generación (0 o 1).
  */
@@ -81,4 +80,30 @@ export function estadoProximaGeneracion(estadoActual, vecinosVivos) {
         }
     }
     return 0; // La célula muere o permanece muerta
+}
+
+
+/**
+ * Evoluciona la matriz a la próxima generación.
+ *
+ * @param {number[][]} matriz - La matriz actual del juego.
+ * @returns {number[][]} La matriz de la próxima generación.
+ */
+export function evolucionarMatriz(matriz) {
+    // Creamos una copia de la matriz para almacenar la próxima generación
+    const matrizSiguiente = matriz.map(fila => [...fila]);
+
+    // Iteramos sobre cada célula de la matriz
+    for (let i = 0; i < matriz.length; i++) {
+        for (let j = 0; j < matriz[i].length; j++) {
+            // Estado actual de la célula
+            const estadoActual = matriz[i][j];
+            // Contamos los vecinos vivos
+            const vecinosVivos = contarVecinosVivos(matriz, i, j);
+            // Calculamos el estado de la próxima generación
+            matrizSiguiente[i][j] = estadoProximaGeneracion(estadoActual, vecinosVivos);
+        }
+    }
+
+    return matrizSiguiente;
 }
