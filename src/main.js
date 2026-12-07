@@ -1,4 +1,3 @@
 import './style.css'
-import { generarMatriz, contarVecinosVivos } from './logica.js'
-
+import { generarMatriz, contarVecinosVivos, evolucionarMatriz } from './logica.js'
 
