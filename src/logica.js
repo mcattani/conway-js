@@ -30,7 +30,6 @@ export function generarMatriz(filas, columnas) {
     return matriz;
 }
 
-
 /**
  * Cuenta la cantidad de vecinos vivos alrededor de una celda específica.
  *
@@ -59,4 +58,27 @@ export function contarVecinosVivos(matriz, fila, columna) {
         }
     }
     return vecinosVivos;
+}
+
+
+/**
+ * Calcula el estado de la próxima generación de una celda.
+ *
+ * @param {number} estadoActual - El estado actual de la celda (0 o 1).
+ * @param {number} vecinosVivos - La cantidad de vecinos vivos.
+ * @returns {number} El estado de la próxima generación (0 o 1).
+ */
+export function estadoProximaGeneracion(estadoActual, vecinosVivos) {
+    if (estadoActual === 1) {
+        // Una célula viva sobrevive con 2 o 3 vecinos vivos
+        if (vecinosVivos === 2 || vecinosVivos === 3) {
+            return 1;
+        }
+    } else {
+        // Una célula muerta revive con exactamente 3 vecinos vivos
+        if (vecinosVivos === 3) {
+            return 1;
+        }
+    }
+    return 0; // La célula muere o permanece muerta
 }
