@@ -62,7 +62,7 @@ export function dibujarFondo(contexto) {
  */
 export function dibujarMatriz(contexto, matriz) {
     // Separación entre células (en píxeles)
-    const separacion = 1;
+    const separacionCelulas = CONFIG.dibujo.separacion;
     
     // Limpiamos el canvas antes de dibujar la nueva generación
     dibujarFondo(contexto);
@@ -86,8 +86,8 @@ export function dibujarMatriz(contexto, matriz) {
                 contexto.fillRect(
                     j * anchoCelda,
                     i * altoCelda,
-                    anchoCelda - separacion,
-                    altoCelda - separacion);
+                    anchoCelda - separacionCelulas,
+                    altoCelda - separacionCelulas);
             }
         }
     }

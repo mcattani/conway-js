@@ -8,5 +8,8 @@ export const CONFIG = {
     colores: {
         fondo: "#080d19",
         celulaViva: "#38bdf8"
+    },
+    dibujo: {
+        separacion: 1
     }
 };
