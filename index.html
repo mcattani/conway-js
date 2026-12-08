@@ -1,13 +1,84 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Conway-JS</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Implementación del Juego de la Vida de Conway en JavaScript." />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Conway-JS | Game of Life</title>
+</head>
+
+<body>
+  <div id="app">
+
+    <header class="header">
+      <div class="header-content">
+        <span class="header-label">AUTÓMATA CELULAR</span>
+        <h1>CONWAY<span>-JS</span></h1>
+        <p>El Juego de la Vida de Conway</p>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <section class="simulation">
+
+        <div class="simulation-header">
+          <div>
+            <span class="section-label">SIMULACIÓN</span>
+            <h2>Tablero</h2>
+          </div>
+
+          <div class="generation">
+            <span>GENERACIÓN</span>
+            <strong id="generacion">0</strong>
+          </div>
+        </div>
+
+        <div class="canvas-container">
+          <canvas id="tablero" aria-label="Tablero del Juego de la Vida de Conway"></canvas>
+        </div>
+
+        <div class="controls">
+
+          <div class="simulation-buttons">
+            <button id="iniciar" class="btn btn-primary" type="button">
+              Iniciar
+            </button>
+
+            <button id="reiniciar" class="btn btn-secondary" type="button">
+              Reiniciar
+            </button>
+          </div>
+
+          <div class="speed-control">
+            <label for="velocidad">Velocidad</label>
+            <input id="velocidad" type="range" min="100" max="1000" step="100" value="500" />
+            <span id="velocidad-valor">500 ms</span>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p>
+        2026 🄯 -
+        <a href="https://thenerdyapprentice.blogspot.com/" target="_blank" rel="noopener noreferrer">
+          The Nerdy Apprentice <span class="blogger-icon">B</span>
+        </a>
+        - Todos los errores reservados.
+        <span class="version">v0.1.0</span>
+      </p>
+    </footer>
+
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
 </html>
