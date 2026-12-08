@@ -3,7 +3,7 @@
 export const CONFIG = {
     canvas: {
         ancho: 1200, 
-        alto: 1200
+        alto: 600
     },
     colores: {
         fondo: "#080d19",
