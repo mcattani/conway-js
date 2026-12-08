@@ -22,7 +22,7 @@ export function inicializarCanvas() {
         throw new Error("No se encontró el elemento canvas");
     }
 
-    // Establecemos dimensaiones del canvas
+    // Establecemos dimensiones del canvas
     canvas.width = CONFIG.canvas.ancho;
     canvas.height = CONFIG.canvas.alto;
 
@@ -35,7 +35,6 @@ export function inicializarCanvas() {
 
     return contexto;
 }
-
 
 /**
  * Dibuja el fondo del canvas con el color especificado en la configuración.
@@ -63,10 +62,10 @@ export function dibujarFondo(contexto) {
 export function dibujarMatriz(contexto, matriz) {
     // Separación entre células (en píxeles)
     const separacionCelulas = CONFIG.dibujo.separacion;
-    
+
     // Limpiamos el canvas antes de dibujar la nueva generación
     dibujarFondo(contexto);
-    
+
     // Configuramos el tamaño de cada celda basado en las dimensiones del canvas y la matriz
     const anchoCelda = CONFIG.canvas.ancho / matriz[0].length;
     const altoCelda = CONFIG.canvas.alto / matriz.length;
