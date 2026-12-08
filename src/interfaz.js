@@ -2,7 +2,6 @@
 
 import { CONFIG } from "./config.js"
 
-
 /**
  * Inicializa el elemento Canvas y obtiene su contexto de dibujo 2D.
  *
@@ -35,4 +34,58 @@ export function inicializarCanvas() {
     }
 
     return contexto;
+}
+
+
+/**
+ * Dibuja el fondo del canvas con el color especificado en la configuración.
+ *
+ * @param {CanvasRenderingContext2D} contexto - Contexto 2D del canvas donde se dibujará el fondo.
+ * @returns {void} 
+*/
+export function dibujarFondo(contexto) {
+    // Establecemos el color de fondo y dibujamos un rectángulo que cubra todo el canvas
+    contexto.fillStyle = CONFIG.colores.fondo;
+    contexto.fillRect(0, 0, CONFIG.canvas.ancho, CONFIG.canvas.alto);
+}
+
+/**
+ * Dibuja la matriz de células en el Canvas.
+ *
+ * Calcula las dimensiones de cada célula en función del tamaño
+ * del Canvas y de las dimensiones de la matriz. Recorre todas
+ * las posiciones y dibuja únicamente las células vivas.
+ *
+ * @param {CanvasRenderingContext2D} contexto - Contexto 2D del Canvas.
+ * @param {number[][]} matriz - Matriz que representa el estado de las células.
+ * @returns {void}
+ */
+export function dibujarMatriz(contexto, matriz) {
+    // Limpiamos el canvas antes de dibujar la nueva generación
+    dibujarFondo(contexto);
+    
+    // Configuramos el tamaño de cada celda basado en las dimensiones del canvas y la matriz
+    const anchoCelda = CONFIG.canvas.ancho / matriz[0].length;
+    const altoCelda = CONFIG.canvas.alto / matriz.length;
+
+    // Obtenemos dimensiones de matriz
+    const filas = matriz.length;
+    const columnas = matriz[0].length;
+
+    // Color de célula viva
+    contexto.fillStyle = CONFIG.colores.celulaViva;
+
+    // Iteramos sobre cada celda de la matriz
+    for (let i = 0; i < filas; i++) {
+        for (let j = 0; j < columnas; j++) {
+            // Chequeamos si la célula está viva, si lo está la dibujamos
+            if (matriz[i][j] === 1) {
+                contexto.fillRect(
+                    j * anchoCelda,
+                    i * altoCelda,
+                    anchoCelda,
+                    altoCelda);
+            }
+        }
+    }
 }
