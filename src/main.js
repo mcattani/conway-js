@@ -15,10 +15,13 @@ const ANCHO = 150;
 const botonIniciar = document.getElementById("iniciar");
 const botonReiniciar = document.getElementById("reiniciar");
 const contadorEvolucion = document.getElementById("generacion");
+const sliderVelocidad = document.getElementById("velocidad");
+const textoVelocidad = document.getElementById("velocidad-valor");
 
 // Conectamos a los eventos
 botonIniciar.addEventListener("click", iniciarPausar);
 botonReiniciar.addEventListener("click", reiniciar);
+sliderVelocidad.addEventListener("input", cambiarVelocidad);
 
 // Inicializamos la matriz y el Canvas
 let matriz = generarMatriz(ALTO, ANCHO);
@@ -86,3 +89,25 @@ function reiniciar() {
     botonIniciar.textContent = "Iniciar";
 }
 
+/**
+ * Actualiza la velocidad de evolución de la simulación.
+ *
+ * Obtiene el nuevo intervalo desde el slider, actualiza la variable
+ * de velocidad y el texto informativo. Si la simulación está activa,
+ * reinicia el temporizador para aplicar inmediatamente la nueva velocidad.
+ *
+ * @returns {void}
+ */
+function cambiarVelocidad() {
+    // Obtenemos el valor del slider y lo convertimos a número
+    velocidadEvolucion = Number(sliderVelocidad.value);
+
+    // Actualizamos el texto de velocidad
+    textoVelocidad.textContent = `${velocidadEvolucion} ms`;
+
+    // Si la simulación está en ejecución, actualizamos el temporizador
+    if (temporizador !== null) {
+        clearInterval(temporizador);
+        temporizador = setInterval(avanzarGeneracion, velocidadEvolucion);
+    }
+}
