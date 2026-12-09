@@ -7,17 +7,21 @@ let temporizador = null;
 let velocidadEvolucion = 100;
 let numeroGeneracion = 0;
 
+// Tamaño del tablero
+const ALTO = 75;
+const ANCHO = 150;
+
 // Obtenemos los elementos del DOM
 const botonIniciar = document.getElementById("iniciar");
-const botonReinciar = document.getElementById("reiniciar");
+const botonReiniciar = document.getElementById("reiniciar");
 const contadorEvolucion = document.getElementById("generacion");
 
 // Conectamos a los eventos
 botonIniciar.addEventListener("click", iniciarPausar);
-botonReinciar.addEventListener("click", reiniciar);
+botonReiniciar.addEventListener("click", reiniciar);
 
 // Inicializamos la matriz y el Canvas
-let matriz = generarMatriz(75, 150);
+let matriz = generarMatriz(ALTO, ANCHO);
 const contexto = inicializarCanvas();
 
 // Dibujamos la matriz inicial
@@ -66,12 +70,19 @@ function iniciarPausar() {
 /**
  * Reinicia la simulación y restaura el estado inicial del tablero.
  *
- * Genera una nueva matriz, restablece el contador de generaciones
- * y actualiza la representación visual del tablero.
+ * Detiene la simulación si está activa, genera una nueva matriz,
+ * restablece el contador de generaciones y actualiza la representación
+ * visual del tablero y el estado del botón.
  *
  * @returns {void}
  */
 function reiniciar() {
-    null;
-
+    clearInterval(temporizador);
+    temporizador = null;
+    numeroGeneracion = 0;
+    contadorEvolucion.textContent = numeroGeneracion;
+    matriz = generarMatriz(ALTO, ANCHO);
+    dibujarMatriz(contexto, matriz);
+    botonIniciar.textContent = "Iniciar";
 }
+
