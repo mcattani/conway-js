@@ -1,6 +1,7 @@
 import './style.css'
 import { generarMatriz, evolucionarMatriz } from './logica.js'
 import { inicializarCanvas, dibujarMatriz } from './interfaz.js'
+import { version } from '../package.json'
 
 // Variables globales
 let temporizador = null;
@@ -17,6 +18,10 @@ const botonReiniciar = document.getElementById("reiniciar");
 const contadorEvolucion = document.getElementById("generacion");
 const sliderVelocidad = document.getElementById("velocidad");
 const textoVelocidad = document.getElementById("velocidad-valor");
+const textoVersion = document.getElementById("version-proyecto");
+
+// Setea la versión en el footer a partir del archivo package.json
+textoVersion.textContent = `v${version}`;
 
 // Conectamos a los eventos
 botonIniciar.addEventListener("click", iniciarPausar);
