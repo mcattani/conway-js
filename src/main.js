@@ -2,6 +2,7 @@ import './style.css'
 import { generarMatriz, evolucionarMatriz } from './logica.js'
 import { inicializarCanvas, dibujarMatriz } from './interfaz.js'
 import { version } from '../package.json'
+import { CONFIG } from './config.js'
 
 // Variables globales
 let temporizador = null;
@@ -9,8 +10,8 @@ let velocidadEvolucion = 100;
 let numeroGeneracion = 0;
 
 // Tamaño del tablero
-const ALTO = 75;
-const ANCHO = 150;
+const ALTO = CONFIG.tablero.filas;
+const ANCHO = CONFIG.tablero.columnas;
 
 // Obtenemos los elementos del DOM
 const botonIniciar = document.getElementById("iniciar");
