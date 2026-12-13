@@ -6,8 +6,8 @@ export const CONFIG = {
         alto: 600
     },
     tablero: {
-        filas: 50, // 75x150 | 50x100 | 30x60 (se ven muy bien)
-        columnas: 100 // 150
+        filas: 75, // 75
+        columnas: 150 // 150
     },
     colores: {
         fondo: "#080d19",
