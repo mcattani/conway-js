@@ -6,7 +6,7 @@ import { CONFIG } from './config.js'
 
 // Variables globales
 let temporizador = null;
-let velocidadEvolucion = 150;
+let velocidadEvolucion = CONFIG.velocidad.evolucion;
 let numeroGeneracion = 0;
 
 // Tamaño del tablero

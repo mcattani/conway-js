@@ -13,6 +13,9 @@ export const CONFIG = {
         fondo: "#080d19",
         celulaViva: "#38bdf8"
     },
+    velocidad: {
+        evolucion: 150
+    },
     dibujo: {
         separacion: 1
     }
