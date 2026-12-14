@@ -20,6 +20,7 @@ const contadorEvolucion = document.getElementById("generacion");
 const sliderVelocidad = document.getElementById("velocidad");
 const textoVelocidad = document.getElementById("velocidad-valor");
 const textoVersion = document.getElementById("version-proyecto");
+const selectorDimensiones = document.getElementById("dimensiones");
 
 // Setea la versión en el footer a partir del archivo package.json
 textoVersion.textContent = `v${version}`;
@@ -28,6 +29,7 @@ textoVersion.textContent = `v${version}`;
 botonIniciar.addEventListener("click", iniciarPausar);
 botonReiniciar.addEventListener("click", reiniciar);
 sliderVelocidad.addEventListener("input", cambiarVelocidad);
+selectorDimensiones.addEventListener("change", cambioDimension);
 
 // Inicializamos la matriz y el Canvas
 let matriz = generarMatriz(cantFilas, cantColumnas);
@@ -90,7 +92,7 @@ function reiniciar() {
     temporizador = null;
     numeroGeneracion = 0;
     contadorEvolucion.textContent = numeroGeneracion;
-    matriz = generarMatriz(ALTO, ANCHO);
+    matriz = generarMatriz(cantFilas, cantColumnas);
     dibujarMatriz(contexto, matriz);
     botonIniciar.textContent = "Iniciar";
 }
@@ -116,4 +118,26 @@ function cambiarVelocidad() {
         clearInterval(temporizador);
         temporizador = setInterval(avanzarGeneracion, velocidadEvolucion);
     }
+}
+
+/**
+ * Actualiza las dimensiones del tablero según la opción seleccionada.
+ *
+ * Obtiene la configuración correspondiente al tamaño elegido,
+ * actualiza la cantidad de filas y columnas y reinicia la simulación
+ * para aplicar las nuevas dimensiones.
+ *
+ * @returns {void}
+ */
+function cambioDimension() {
+    // Obtenemos la opción seleccionada
+    const opcionSeleccionada = selectorDimensiones.value;
+
+    // Actualizamos las dimensiones del tablero según la opción seleccionada
+    const dimensiones = CONFIG.tablero.opciones[opcionSeleccionada];
+    cantFilas = dimensiones.filas;
+    cantColumnas = dimensiones.columnas;
+
+    // Llamamos a la función reiniciar para aplicar los cambios 
+    reiniciar();
 }
