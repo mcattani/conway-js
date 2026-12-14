@@ -52,7 +52,18 @@
               Reiniciar
             </button>
           </div>
-          
+
+          <div class="control-tablero">
+            <label for="dimensiones">Tablero</label>
+            <select id="dimensiones">
+              <option value="pequeno">Pequeño (30 × 60)</option>
+              <option value="mediano">Mediano (50 × 100)</option>
+              <option value="estandar" selected>Estándar (75 × 150)</option>
+              <option value="denso">Denso (100 × 200)</option>
+              <option value="altaDensidad">Alta densidad (150 × 300)</option>
+            </select>
+          </div>
+
           <div class="speed-control">
             <label for="velocidad">Velocidad</label>
             <input id="velocidad" type="range" min="50" max="500" step="50" value="150" />
@@ -69,7 +80,8 @@
         <p>
           El Juego de la Vida de Conway es un autómata celular de cero jugadores creado por el
           matemático <a href="https://es.wikipedia.org/wiki/John_Horton_Conway" target="_blank"
-            rel="noopener noreferrer">John Horton Conway</a> en 1970, donde células en una cuadrícula nacen, sobreviven o mueren
+            rel="noopener noreferrer">John Horton Conway</a> en 1970, donde células en una cuadrícula nacen, sobreviven
+          o mueren
           generación tras generación. Su evolución depende de las células vecinas.
         </p>
 
