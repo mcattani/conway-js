@@ -10,8 +10,8 @@ let velocidadEvolucion = CONFIG.velocidad.evolucion;
 let numeroGeneracion = 0;
 
 // Tamaño del tablero
-const ALTO = CONFIG.tablero.filas;
-const ANCHO = CONFIG.tablero.columnas;
+let cantFilas = CONFIG.tablero.filas;
+let cantColumnas = CONFIG.tablero.columnas;
 
 // Obtenemos los elementos del DOM
 const botonIniciar = document.getElementById("iniciar");
@@ -30,7 +30,7 @@ botonReiniciar.addEventListener("click", reiniciar);
 sliderVelocidad.addEventListener("input", cambiarVelocidad);
 
 // Inicializamos la matriz y el Canvas
-let matriz = generarMatriz(ALTO, ANCHO);
+let matriz = generarMatriz(cantFilas, cantColumnas);
 const contexto = inicializarCanvas();
 
 // Dibujamos la matriz inicial
