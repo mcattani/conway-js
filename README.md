@@ -7,7 +7,7 @@
 
 Implementación web del autómata celular creado por John Horton Conway en 1970. Esta cuarta versión lleva la simulación al navegador mediante JavaScript, Canvas y Vite, con controles para iniciar, pausar, reiniciar y ajustar la velocidad de evolución.
 
-El tablero comienza con una matriz aleatoria cuyo tamaño se configura en `src/config.js` (50 filas por 100 columnas por defecto). Cada generación aplica las reglas clásicas del Juego de la Vida y se representa en un Canvas de 1200 × 600 píxeles.
+El tablero comienza con una matriz aleatoria de 75 filas por 150 columnas por defecto. El tamaño se puede cambiar desde la interfaz mediante un selector con cinco opciones. Cada generación aplica las reglas clásicas del Juego de la Vida y se representa en un Canvas de 1200 × 600 píxeles.
 
 ---
 ## Proyectos relacionados
@@ -24,7 +24,8 @@ Esta aplicación es la cuarta versión de la secuencia de implementaciones del J
 
 - Simulación del Juego de la Vida con las reglas clásicas de nacimiento, supervivencia y muerte.
 - Renderizado del tablero mediante la API Canvas del navegador.
-- Tablero aleatorio configurable de 50 × 100 células por defecto.
+- Tablero aleatorio configurable mediante un selector de tamaño.
+- Cinco tamaños disponibles: 30 × 60, 50 × 100, 75 × 150, 100 × 200 y 150 × 300 células.
 - Contador de generaciones.
 - Controles para iniciar, pausar y reiniciar la simulación.
 - Selector de velocidad entre 50 y 500 ms por generación.
@@ -95,6 +96,7 @@ npm run preview
 | `Iniciar` | Comienza la evolución automática |
 | `Pausar` | Detiene la evolución sin borrar el tablero |
 | `Reiniciar` | Genera otro tablero aleatorio y vuelve el contador a cero |
+| `Tablero` | Cambia el tamaño de la cuadrícula y genera un tablero nuevo |
 | `Velocidad` | Ajusta el intervalo entre generaciones |
 
 ## Reglas
