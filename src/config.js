@@ -2,12 +2,34 @@
 
 export const CONFIG = {
     canvas: {
-        ancho: 1200, 
+        ancho: 1200,
         alto: 600
     },
     tablero: {
-        filas: 75, // 75
-        columnas: 150 // 150
+        filas: 75,
+        columnas: 150,
+        opciones: {
+            pequeno: {
+                filas: 30,
+                columnas: 60
+            },
+            mediano: {
+                filas: 50,
+                columnas: 100
+            },
+            estandar: {
+                filas: 75,
+                columnas: 150
+            },
+            denso: {
+                filas: 100,
+                columnas: 200
+            },
+            altaDensidad: {
+                filas: 150,
+                columnas: 300
+            }
+        }
     },
     colores: {
         fondo: "#080d19",
