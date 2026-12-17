@@ -24,6 +24,7 @@ Esta aplicación es la cuarta versión de la secuencia de implementaciones del J
 
 - Simulación del Juego de la Vida con las reglas clásicas de nacimiento, supervivencia y muerte.
 - Renderizado del tablero mediante la API Canvas del navegador.
+- Destaque visual de las células recién nacidas en cada generación.
 - Tablero aleatorio configurable mediante un selector de tamaño.
 - Cinco tamaños disponibles: 30 × 60, 50 × 100, 75 × 150, 100 × 200 y 150 × 300 células.
 - Contador de generaciones.
