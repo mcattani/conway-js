@@ -33,7 +33,8 @@ export const CONFIG = {
     },
     colores: {
         fondo: "#080d19",
-        celulaViva: "#38bdf8"
+        celulaViva: "#38bdf8",
+        celulaNueva: "#facc15"
     },
     velocidad: {
         evolucion: 150
