@@ -1,6 +1,6 @@
 import './style.css'
 import { generarMatriz, evolucionarMatriz } from './logica.js'
-import { inicializarCanvas, dibujarMatriz } from './interfaz.js'
+import { inicializarCanvas, dibujarMatriz, detectarNacimientos } from './interfaz.js'
 import { version } from '../package.json'
 import { CONFIG } from './config.js'
 
@@ -36,20 +36,27 @@ let matriz = generarMatriz(cantFilas, cantColumnas);
 const contexto = inicializarCanvas();
 
 // Dibujamos la matriz inicial
-dibujarMatriz(contexto, matriz);
+dibujarMatriz(contexto, matriz, []);
 
 /**
  * Calcula y dibuja la siguiente generación de la simulación.
  *
  * Evoluciona la matriz actual aplicando las reglas de Conway,
- * actualiza el estado de la matriz, dibuja el nuevo resultado
- * en el Canvas e incrementa el contador de generaciones.
+ * detecta las células recién nacidas, actualiza el estado de la matriz,
+ * dibuja el nuevo resultado en el Canvas e incrementa el contador.
  *
  * @returns {void}
  */
 function avanzarGeneracion() {
+    // Guardamaos matriz anterior
+    const matrizAnterior = matriz;
+    // Calculamos nueva generación
     matriz = evolucionarMatriz(matriz);
-    dibujarMatriz(contexto, matriz);
+    // Detectamos células recién nacidas
+    const matrizNacimientos = detectarNacimientos(matrizAnterior, matriz);
+    // Dibujamos la nueva generación destacando los nacimientos
+    dibujarMatriz(contexto, matriz, matrizNacimientos);
+    // Actualizamos contador
     numeroGeneracion++;
     contadorEvolucion.textContent = numeroGeneracion;
 
@@ -93,7 +100,7 @@ function reiniciar() {
     numeroGeneracion = 0;
     contadorEvolucion.textContent = numeroGeneracion;
     matriz = generarMatriz(cantFilas, cantColumnas);
-    dibujarMatriz(contexto, matriz);
+    dibujarMatriz(contexto, matriz,[]);
     botonIniciar.textContent = "Iniciar";
 }
 
