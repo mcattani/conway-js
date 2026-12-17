@@ -49,6 +49,33 @@ export function dibujarFondo(contexto) {
 }
 
 /**
+ * Detecta las células que nacieron al comparar dos generaciones.
+ *
+ * @param {number[][]} matrizAnterior - Matriz correspondiente a la generación anterior.
+ * @param {number[][]} matrizNueva - Matriz correspondiente a la nueva generación.
+ * @returns {{fila: number, columna: number}[]} Array con las coordenadas de las células recién nacidas.
+ */
+export function detectarNacimientos(matrizAnterior, matrizNueva) {
+    const matrizNacimientos = [];
+
+    // Iteramos sobre cada célula de la matriz anterior
+    for (let i = 0; i < matrizAnterior.length; i++) {
+        for (let j = 0; j < matrizAnterior[i].length; j++) {
+            // Comparamos el estado anterior y el actual
+            const estadoAnterior = matrizAnterior[i][j];
+            const estadoActual = matrizNueva[i][j];
+
+            // Si estaba muerta y ahora está viva, registramos su posición
+            if (estadoAnterior === 0 && estadoActual === 1) {
+                matrizNacimientos.push({ fila: i, columna: j });
+            }
+        }
+    }
+
+    return matrizNacimientos;
+}
+
+/**
  * Dibuja la matriz de células en el Canvas.
  *
  * Calcula las dimensiones de cada célula en función del tamaño
