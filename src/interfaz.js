@@ -81,12 +81,14 @@ export function detectarNacimientos(matrizAnterior, matrizNueva) {
  * Calcula las dimensiones de cada célula en función del tamaño
  * del Canvas y de las dimensiones de la matriz. Recorre todas
  * las posiciones y dibuja únicamente las células vivas.
+ * Distingue las células recién nacidas mediante un color diferente.
  *
  * @param {CanvasRenderingContext2D} contexto - Contexto 2D del Canvas.
  * @param {number[][]} matriz - Matriz que representa el estado de las células.
+ * @param {{fila: number, columna: number}[]} matrizNacimientos - Coordenadas de las células recién nacidas.
  * @returns {void}
  */
-export function dibujarMatriz(contexto, matriz) {
+export function dibujarMatriz(contexto, matriz, matrizNacimientos) {
     // Separación entre células (en píxeles)
     const separacionCelulas = CONFIG.dibujo.separacion;
 
@@ -101,14 +103,32 @@ export function dibujarMatriz(contexto, matriz) {
     const filas = matriz.length;
     const columnas = matriz[0].length;
 
-    // Color de célula viva
-    contexto.fillStyle = CONFIG.colores.celulaViva;
-
     // Iteramos sobre cada celda de la matriz
     for (let i = 0; i < filas; i++) {
         for (let j = 0; j < columnas; j++) {
+
+            // Inicializamos la variable para identificar si es un nacimiento
+            let esNacimiento = false;
+
+            // Comprobamos si la célula es un nacimiento
+            for (const nacimiento of matrizNacimientos) {
+                if (nacimiento.fila === i && nacimiento.columna === j) {
+                    esNacimiento = true;
+                    break;
+                }
+            }
+
             // Chequeamos si la célula está viva, si lo está la dibujamos
             if (matriz[i][j] === 1) {
+
+                // Seleccionamos el color según si la célula es nueva o superviviente
+                if (esNacimiento) {
+                    contexto.fillStyle = CONFIG.colores.celulaNueva;
+                } else {
+                    contexto.fillStyle = CONFIG.colores.celulaViva;
+                }
+
+                // Dibujamos la célula en el Canvas
                 contexto.fillRect(
                     j * anchoCelda,
                     i * altoCelda,
